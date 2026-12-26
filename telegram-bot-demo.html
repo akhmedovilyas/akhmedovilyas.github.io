@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Telegram-bot: onlayn yozilish · Онлайн-запись — demo</title>
+<meta name="description" content="Demo: Telegram bot for online booking for a salon or clinic in Uzbek and Russian. Try it in the browser.">
+<style>
+@font-face{font-family:"Manrope";src:url(manrope-latin-wght-normal.woff2) format("woff2");font-weight:200 800;font-display:swap}
+:root{--bg:#EEF2F5;--ink:#15202B;--muted:#5D6873;--tg:#2AABEE;--tg-d:#168ACD;--me:#EFFDDE;--bot:#fff;--line:#DCE3E8}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+body{font:16px/1.55 "Manrope",system-ui,sans-serif;background:var(--bg);color:var(--ink);overflow-x:clip}
+.demo{background:var(--ink);color:#C8D0D8;font-size:13px;text-align:center;padding:7px 12px}
+.wrap{max-width:1120px;margin:0 auto;padding:40px 22px 60px;display:grid;grid-template-columns:1fr 400px;gap:48px;align-items:start}
+.lang{display:inline-flex;background:#fff;border-radius:999px;padding:4px;gap:4px;margin-bottom:22px;box-shadow:0 1px 0 var(--line)}
+.lang button{border:0;background:none;font:600 14px Manrope,sans-serif;padding:8px 16px;border-radius:999px;cursor:pointer;color:var(--muted)}
+.lang button[aria-pressed=true]{background:var(--ink);color:#fff}
+h1{font-size:clamp(32px,4.2vw,50px);line-height:1.06;letter-spacing:-.03em;font-weight:800}
+.lead{color:var(--muted);font-size:18px;margin:18px 0 26px;max-width:32em}
+.feats{list-style:none;display:grid;gap:12px;margin-bottom:28px}
+.feats li{background:#fff;border-radius:12px;padding:14px 16px;display:grid;grid-template-columns:28px 1fr;gap:10px;align-items:start}
+.feats b{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#E3F4FD;color:var(--tg-d);font-size:14px}
+.admin{background:#fff;border-radius:14px;padding:18px;border:1px solid var(--line)}
+.admin h2{font-size:15px;margin-bottom:10px}
+.admin table{width:100%;border-collapse:collapse;font-size:13.5px}
+.admin th,.admin td{text-align:left;padding:7px 6px;border-top:1px solid var(--line)}
+.admin th{color:var(--muted);font-weight:600;border-top:0}
+.admin .empty{color:var(--muted);font-size:14px}
+.ping{margin-top:12px;font-size:14px;background:#E3F4FD;border-radius:10px;padding:10px 12px;display:none}
+.ping.on{display:block}
+.back{display:inline-block;margin-top:26px;color:var(--tg-d);font-weight:700;text-decoration:none}
+/* phone */
+.phone{background:#1d2733;border-radius:36px;padding:12px;box-shadow:0 30px 60px -30px rgba(21,32,43,.5);position:sticky;top:18px}
+.screen{background:#C9DCE8;border-radius:26px;overflow:hidden;display:flex;flex-direction:column;height:680px}
+.bar{background:#fff;display:flex;align-items:center;gap:10px;padding:12px 14px}
+.av{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#F7A1C4,#C86FA0);display:grid;place-items:center;color:#fff;font-weight:800}
+.bar b{display:block;font-size:15px}.bar small{color:var(--muted);font-size:12.5px}
+.chat{flex:1;overflow-y:auto;padding:14px 12px;display:flex;flex-direction:column;gap:8px}
+.m{max-width:84%;padding:9px 12px;border-radius:14px;font-size:14.5px;line-height:1.45;white-space:pre-line;box-shadow:0 1px 0 rgba(0,0,0,.06)}
+.m.b{background:var(--bot);align-self:flex-start;border-bottom-left-radius:4px}
+.m.u{background:var(--me);align-self:flex-end;border-bottom-right-radius:4px}
+.kb{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;align-self:stretch}
+.kb button{border:0;background:rgba(255,255,255,.85);border-radius:10px;min-height:44px;font:600 14px Manrope,sans-serif;color:var(--tg-d);cursor:pointer;padding:6px}
+.kb button:hover{background:#fff}
+.kb.one{grid-template-columns:1fr}
+.inp{background:#fff;display:flex;gap:8px;padding:10px}
+.inp[hidden]{display:none}
+.inp input{flex:1;border:0;font:16px Manrope,sans-serif;padding:10px;border-radius:10px;background:#F1F4F6}
+.inp button{border:0;background:var(--tg);color:#fff;border-radius:10px;padding:0 16px;font:700 14px Manrope,sans-serif;cursor:pointer}
+.restart{display:block;margin:12px auto 0;background:none;border:0;color:#AFC0CC;font:600 13px Manrope,sans-serif;cursor:pointer}
+@media(max-width:900px){.wrap{grid-template-columns:1fr}.phone{position:static;max-width:420px;margin:0 auto}}
+</style>
+</head>
+<body>
+<div class="demo" id="demoNote"></div>
+<div class="wrap">
+  <div>
+    <div class="lang" role="group" aria-label="Til / Язык"><button id="l-uz" aria-pressed="true">O‘zbekcha</button><button id="l-ru" aria-pressed="false">Русский</button></div>
+    <h1 id="h1"></h1>
+    <p class="lead" id="lead"></p>
+    <ul class="feats" id="feats"></ul>
+    <div class="admin">
+      <h2 id="adminH"></h2>
+      <table><thead><tr id="adminHead"></tr></thead><tbody id="rows"><tr><td colspan="4" class="empty" id="emptyRow"></td></tr></tbody></table>
+      <div class="ping" id="ping"></div>
+    </div>
+    <a class="back" href="index.html#work" id="back"></a>
+  </div>
+  <div>
+    <div class="phone"><div class="screen">
+      <div class="bar"><div class="av">L</div><div><b>Lola Beauty Bot</b><small id="sub"></small></div></div>
+      <div class="chat" id="chat" aria-live="polite"></div>
+      <form class="inp" id="inp" hidden><input id="txt" autocomplete="off"><button id="send"></button></form>
+    </div></div>
+    <button class="restart" id="restart"></button>
+  </div>
+</div>
+<script>
+{
+const T={
+uz:{note:'Demo: “Lola Beauty” — o‘ylab topilgan salon. Bot brauzerda ishlaydi, haqiqiy botda hammasi Telegramda bo‘ladi.',
+h1:'Telegram-bot: mijozlar o‘zi yoziladi, siz faqat ishlaysiz',lead:'Bu bot salon, klinika yoki o‘quv markaz uchun: xizmat, kun va vaqtni tanlaydi, telefon raqamini oladi va administratorga darhol xabar beradi. O‘ng tomonda sinab ko‘ring.',
+feats:['24/7 yozilish — tunda ham, dam olish kunlarida ham','Bo‘sh vaqtlarni o‘zi ko‘rsatadi, ikki kishi bir vaqtga yozilmaydi','Har bir yozuv Google Jadvalga tushadi, admin Telegramda xabar oladi','Tashrifdan oldin mijozga eslatma yuboradi'],
+adminH:'Administrator jadvali (Google Sheets)',head:['Mijoz','Xizmat','Vaqt','Telefon'],empty:'Hozircha yozuvlar yo‘q — botda yozilib ko‘ring.',
+ping:n=>`🔔 Adminga xabar: yangi yozuv — ${n}`,back:'← Portfolioga qaytish',sub:'bot',restart:'Qaytadan boshlash',send:'Yuborish',
+hi:'Assalomu alaykum! 👋 Lola Beauty salonining botiga xush kelibsiz.\nQaysi xizmatga yozilmoqchisiz?',
+svc:['💇‍♀️ Soch turmagi','💅 Manikyur','🦶 Pedikyur','✨ Yuz parvarishi'],day:'Qaysi kunga?',days:['Bugun','Ertaga','Indinga','Shanba'],
+time:'Bo‘sh vaqtlar:',name:'Ismingizni yozing:',ph:'Telefon raqamingiz (masalan, +998 90 123 45 67):',
+ok:(s,d,t,n)=>`✅ ${n}, siz yozildingiz!\n${s}\n${d}, soat ${t}\n\nBir kun oldin eslatma yuboramiz. Manzil: Toshkent, Yunusobod (demo).`},
+ru:{note:'Демо: «Lola Beauty» — вымышленный салон. Бот работает в браузере, в настоящем боте всё происходит в Telegram.',
+h1:'Telegram-бот: клиенты записываются сами, а вы просто работаете',lead:'Бот для салона, клиники или учебного центра: клиент выбирает услугу, день и время, оставляет номер, а администратор сразу получает уведомление. Попробуйте справа.',
+feats:['Запись 24/7 — ночью и в выходные','Показывает только свободное время, двойных записей не бывает','Каждая запись попадает в Google Таблицу, админ получает сообщение в Telegram','Напоминает клиенту о визите накануне'],
+adminH:'Таблица администратора (Google Sheets)',head:['Клиент','Услуга','Время','Телефон'],empty:'Пока записей нет — запишитесь в боте.',
+ping:n=>`🔔 Сообщение админу: новая запись — ${n}`,back:'← Вернуться в портфолио',sub:'бот',restart:'Начать заново',send:'Отправить',
+hi:'Здравствуйте! 👋 Это бот салона Lola Beauty.\nНа какую услугу хотите записаться?',
+svc:['💇‍♀️ Стрижка и укладка','💅 Маникюр','🦶 Педикюр','✨ Уход за лицом'],day:'На какой день?',days:['Сегодня','Завтра','Послезавтра','Суббота'],
+time:'Свободное время:',name:'Напишите ваше имя:',ph:'Ваш номер телефона (например, +998 90 123 45 67):',
+ok:(s,d,t,n)=>`✅ ${n}, вы записаны!\n${s}\n${d}, в ${t}\n\nНакануне пришлём напоминание. Адрес: Ташкент, Юнусабад (демо).`}};
+let L='uz',S={};
+const $=i=>document.getElementById(i),chat=$('chat');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function ui(){const t=T[L];document.documentElement.lang=L;$('demoNote').textContent=t.note;$('h1').textContent=t.h1;$('lead').textContent=t.lead;
+$('feats').innerHTML=t.feats.map((f,i)=>`<li><b>${i+1}</b><span>${esc(f)}</span></li>`).join('');$('adminH').textContent=t.adminH;
+$('adminHead').innerHTML=t.head.map(h=>`<th>${h}</th>`).join('');$('emptyRow').textContent=t.empty;$('back').textContent=t.back;$('sub').textContent=t.sub;$('restart').textContent=t.restart;$('send').textContent=t.send;
+$('l-uz').setAttribute('aria-pressed',L==='uz');$('l-ru').setAttribute('aria-pressed',L==='ru')}
+function msg(text,who){const d=document.createElement('div');d.className='m '+who;d.textContent=text;chat.appendChild(d);chat.scrollTop=chat.scrollHeight}
+function kb(opts,cb,one){const k=document.createElement('div');k.className='kb'+(one?' one':'');opts.forEach(o=>{const b=document.createElement('button');b.type='button';b.textContent=o;b.onclick=()=>{k.remove();msg(o,'u');setTimeout(()=>cb(o),350)};k.appendChild(b)});chat.appendChild(k);chat.scrollTop=chat.scrollHeight}
+function ask(q,cb){msg(q,'b');const f=$('inp');f.hidden=false;const x=$('txt');x.value='';x.focus();f.onsubmit=e=>{e.preventDefault();const v=x.value.trim();if(!v)return;f.hidden=true;msg(v,'u');setTimeout(()=>cb(v),350)}}
+function start(){const t=T[L];chat.innerHTML='';$('inp').hidden=true;S={};
+ msg(t.hi,'b');kb(t.svc,s=>{S.s=s;msg(t.day,'b');kb(t.days,d=>{S.d=d;msg(t.time,'b');
+ const times=['10:00','11:30','13:00','14:30','16:00','17:30'].filter((_,i)=>(i+S.s.length+d.length)%3);
+ kb(times,tm=>{S.t=tm;ask(t.name,n=>{S.n=n;ask(t.ph,p=>{S.p=p;msg(t.ok(S.s,S.d,S.t,S.n),'b');addRow()})})})})})}
+function addRow(){const tb=$('rows');if($('emptyRow'))tb.innerHTML='';const tr=document.createElement('tr');[S.n,S.s.replace(/^\S+\s/,''),S.d+' '+S.t,S.p].forEach(v=>{const td=document.createElement('td');td.textContent=v;tr.appendChild(td)});tb.prepend(tr);const pg=$('ping');pg.textContent=T[L].ping(`${S.n}, ${S.d} ${S.t}`);pg.classList.add('on')}
+$('l-uz').onclick=()=>{L='uz';ui();start()};$('l-ru').onclick=()=>{L='ru';ui();start()};$('restart').onclick=start;
+if(location.hash==='#ru')L='ru';ui();start();
+}
+</script>
+</body>
+</html>
