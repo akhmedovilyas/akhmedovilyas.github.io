@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ilyas Akhmedov — Websites and automations for businesses that run on enquiries</title>
+<meta name="claude:search" content="A one-page portfolio site for a freelance web developer offering websites and enquiry automations to small businesses. It opens with a large headline and an animated timeline of an automation answering a website enquiry, then shows target industries, four clickable projects, a four-step process, starting prices, an about section and a dark contact band. Similar to a personal freelancer or small studio homepage.">
+<meta name="description" content="I build fast websites and automations that reply to new enquiries in seconds, log every lead and keep your reports up to date. Based in Budapest, working with clients across the UK and Europe.">
+<meta property="og:title" content="Ilyas Akhmedov — Websites and automations">
+<meta property="og:description" content="Fast websites and automations for businesses that run on enquiries.">
+<meta property="og:image" content="dental.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2313161B'/%3E%3Ctext x='50%25' y='56%25' text-anchor='middle' dominant-baseline='middle' font-family='Arial' font-weight='700' font-size='30' fill='%23FBFBF9'%3EIA%3C/text%3E%3C/svg%3E">
+<style>
+@font-face{font-family:"Schibsted";src:url(schibsted-grotesk-latin-wght-normal.woff2) format("woff2");font-weight:400 900;font-style:normal;font-display:swap}
+@font-face{font-family:"Schibsted";src:url(schibsted-grotesk-latin-wght-italic.woff2) format("woff2");font-weight:400 900;font-style:italic;font-display:swap}
+:root{
+  --paper:#FBFBF9; --ink:#13161B; --muted:#5A616C; --line:#E2E4E7; --soft:#F0F1EE;
+  --cobalt:#2340E8; --cobalt-ink:#1A30B8; --signal:#11875A; --signal-soft:#E3F3EC;
+  --r:10px; --wrap:1160px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{font-family:"Schibsted",system-ui,sans-serif;background:var(--paper);color:var(--ink);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img{display:block;max-width:100%}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 28px}
+:focus-visible{outline:3px solid var(--cobalt);outline-offset:3px;border-radius:4px}
+
+/* header */
+header{position:sticky;top:0;z-index:10;background:rgba(251,251,249,.92);backdrop-filter:blur(8px);border-bottom:1px solid transparent;transition:border-color .2s}
+header.scrolled{border-color:var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:68px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;text-decoration:none;letter-spacing:-.01em}
+.brand i{font-style:normal;display:inline-grid;place-items:center;width:34px;height:34px;border-radius:9px;background:var(--ink);color:var(--paper);font-size:13.5px;letter-spacing:.02em}
+.nav ul{display:flex;gap:28px;list-style:none;align-items:center}
+.nav ul a{text-decoration:none;color:var(--muted);font-size:15.5px;white-space:nowrap}
+.brand{white-space:nowrap}
+.nav ul a:hover{color:var(--ink)}
+.btn{white-space:nowrap;display:inline-flex;align-items:center;gap:8px;background:var(--ink);color:var(--paper)!important;text-decoration:none;font-weight:600;font-size:15.5px;padding:12px 20px;border-radius:999px;border:0;cursor:pointer;transition:background .15s}
+.btn:hover{background:var(--cobalt)}
+.btn.ghost{background:transparent;color:var(--ink)!important;box-shadow:inset 0 0 0 1.5px var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:var(--paper)!important}
+
+/* hero */
+.hero{padding:76px 0 88px}
+.hero-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:64px;align-items:center}
+h1{font-size:clamp(40px,5.6vw,68px);line-height:1.02;letter-spacing:-.035em;font-weight:800}
+.lede{font-size:20px;color:var(--muted);margin:26px 0 34px;max-width:33em}
+.cta-row{display:flex;gap:12px;flex-wrap:wrap}
+.meta{margin-top:30px;font-size:15px;color:var(--muted)}
+
+/* enquiry timeline (signature element) */
+.feed{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px 22px 18px;box-shadow:0 1px 0 var(--line),0 24px 48px -28px rgba(19,22,27,.28)}
+.feed-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:16px}
+.feed-head b{font-size:15px}
+.feed-head small{color:var(--muted);font-size:13px}
+.ev{display:grid;grid-template-columns:62px 1fr;gap:14px;padding:10px 0;opacity:0;transform:translateY(6px);transition:opacity .4s,transform .4s}
+.ev.on{opacity:1;transform:none}
+.ev time{font-variant-numeric:tabular-nums;font-size:13.5px;color:var(--muted);padding-top:2px}
+.ev p{font-size:15.5px;line-height:1.45}
+.ev p em{display:block;font-style:normal;color:var(--muted);font-size:14px;margin-top:2px}
+.tag{display:inline-block;font-size:12.5px;font-weight:600;padding:2px 8px;border-radius:999px;margin-right:6px;vertical-align:1px}
+.t-in{background:#EEF1FF;color:var(--cobalt-ink)}
+.t-ok{background:var(--signal-soft);color:var(--signal)}
+.feed-foot{display:flex;justify-content:space-between;align-items:center;margin-top:14px;padding:14px 16px;border-radius:10px;background:var(--signal-soft);font-size:14.5px}
+.feed-foot strong{color:var(--signal);font-size:22px;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.feed-note{font-size:13px;color:var(--muted);margin-top:12px}
+
+/* sections */
+section{padding:104px 0}
+section.white{background:#fff}
+.sec-head{display:grid;grid-template-columns:1fr 1.15fr;gap:48px;margin-bottom:52px;align-items:end}
+h2{font-size:clamp(30px,3.6vw,44px);line-height:1.06;letter-spacing:-.03em;font-weight:750}
+.sec-head p{color:var(--muted);font-size:18px;max-width:34em}
+
+/* who */
+.who{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.who article{padding:30px 28px 32px;background:var(--paper);border-radius:14px}
+.who h3{font-size:21px;letter-spacing:-.015em;line-height:1.2;margin-bottom:6px}
+.who .sub{color:var(--muted);font-size:15px;margin-bottom:22px}
+.who ul{list-style:none;display:grid;gap:12px}
+.who li{font-size:16px;padding-left:22px;position:relative;line-height:1.45}
+.who li::before{content:"";position:absolute;left:0;top:.55em;width:10px;height:2px;background:var(--cobalt)}
+
+/* work */
+.work{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:56px 36px}
+.card{display:flex;flex-direction:column}
+.shot{display:block;border-radius:14px;overflow:hidden;background:var(--soft);aspect-ratio:16/10;box-shadow:0 0 0 1px rgba(19,22,27,.06),0 18px 40px -26px rgba(19,22,27,.35)}
+.shot img{width:100%;height:100%;object-fit:cover;object-position:top;transition:transform .5s}
+.card:hover .shot img{transform:scale(1.02)}
+.card-meta{display:flex;gap:12px;align-items:center;margin-top:20px;flex-wrap:wrap}
+.kind{font-size:13px;color:var(--muted)}
+.niche{font-size:13px;font-weight:650;color:var(--cobalt-ink);background:#EEF1FF;border-radius:999px;padding:3px 10px}
+.card h3{font-size:22px;letter-spacing:-.015em;margin-top:10px;line-height:1.2}
+.card p{color:var(--muted);font-size:16px;margin-top:8px}
+.links{display:flex;gap:18px;margin-top:14px;flex-wrap:wrap}
+.links a{font-weight:600;font-size:15.5px;text-decoration:none;color:var(--cobalt);border-bottom:1.5px solid currentColor;padding-bottom:1px}
+.links a:hover{color:var(--ink)}
+.honest{margin-top:40px;font-size:15px;color:var(--muted);max-width:46em}
+
+/* process */
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;counter-reset:s}
+.step{background:var(--paper);border-radius:14px;padding:24px 22px 26px}
+.step::before{counter-increment:s;content:counter(s);display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--ink);color:var(--paper);font-size:15px;font-weight:700;margin-bottom:16px}
+.step h3{font-size:19px;letter-spacing:-.01em;line-height:1.25;margin-bottom:8px}
+.step p{color:var(--muted);font-size:15.5px}
+
+/* pricing */
+.prices{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.price{background:#fff;border-radius:14px;padding:28px 26px}
+.price h3{font-size:18px;letter-spacing:-.01em}
+.price .amt{font-size:34px;font-weight:750;letter-spacing:-.03em;margin:10px 0 4px}
+.price .amt small{font-size:15px;font-weight:500;color:var(--muted);letter-spacing:0}
+.price p{color:var(--muted);font-size:15.5px}
+
+/* about */
+.about{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px}
+.about .big{font-size:clamp(24px,2.6vw,31px);line-height:1.3;letter-spacing:-.02em;font-weight:600}
+.about .txt p{color:var(--muted);margin-bottom:16px}
+.facts{display:grid;grid-template-columns:auto 1fr;gap:10px 28px;margin-top:22px;font-size:15.5px}
+.facts dt{color:var(--muted)}
+
+/* contact */
+.contact{background:var(--ink);color:var(--paper);border-top:0}
+.contact h2{color:var(--paper);max-width:14em}
+.contact p{color:#B9BEC7;font-size:18px;margin:18px 0 34px;max-width:34em}
+.contact .btn{background:var(--paper);color:var(--ink)!important}
+.contact .btn:hover{background:#DDE3FF}
+.contact .btn.ghost{background:transparent;color:var(--paper)!important;box-shadow:inset 0 0 0 1.5px #5A616C}
+.contact .btn.ghost:hover{box-shadow:inset 0 0 0 1.5px var(--paper)}
+.elsewhere{display:flex;gap:24px;margin-top:44px;font-size:15px;color:#8C929C;flex-wrap:wrap}
+.elsewhere a{color:#D5D9DF;text-decoration:none}
+.elsewhere a:hover{color:#fff}
+footer{background:var(--ink);color:#6F7680;font-size:14px;padding:0 0 36px}
+
+/* responsive */
+@media (max-width:860px){.nav ul li:not(:last-child){display:none}}
+@media (max-width:960px){
+  .work{gap:48px 24px}
+  .hero-grid,.sec-head,.about{grid-template-columns:1fr;gap:36px}
+  .who{grid-template-columns:1fr}
+  .steps{grid-template-columns:repeat(2,1fr)}
+  .prices{grid-template-columns:1fr}
+}
+@media (max-width:720px){
+  body{font-size:16px}
+  .wrap{padding:0 20px}
+  .nav ul li:not(:last-child){display:none}
+  .nav .btn{padding:10px 16px;font-size:14.5px}
+  .hero{padding:44px 0 64px}
+  .lede{font-size:18px}
+  section{padding:68px 0}
+  .work{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr}
+  .btn{padding:12px 18px}
+}
+</style>
+</head>
+<body>
+<header id="top">
+  <div class="wrap nav">
+    <a class="brand" href="#top"><i aria-hidden="true">IA</i>Ilyas Akhmedov</a>
+    <ul>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#who">Services</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+      <li><a href="#about">About me</a></li>
+      <li><a class="btn" href="#contact">Get a free audit</a></li>
+    </ul>
+  </div>
+</header>
+
+<main>
+<div class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <h1>Websites and automations for businesses that run on enquiries.</h1>
+      <p class="lede">The business that replies first usually wins the job. I build fast websites that turn visitors into enquiries, and automations that answer, log and follow up on every one of them, so none slip through.</p>
+      <div class="cta-row">
+        <a class="btn" href="#contact">Get a free website audit</a>
+        <a class="btn ghost" href="#work">See the work</a>
+      </div>
+      <p class="meta">Based in Budapest · working with clients in the UK, Ireland and Europe · replies within a few hours</p>
+    </div>
+
+    <div class="feed" aria-label="Example: how an automation handles a new enquiry">
+      <div class="feed-head"><b>New enquiry, handled</b><small>sample automation</small></div>
+      <div class="ev"><time>09:14:02</time><p><span class="tag t-in">Website form</span>“Roof leaking after the storm, can someone come this week?”<em>Sarah M., postcode BS6</em></p></div>
+      <div class="ev"><time>09:14:09</time><p><span class="tag t-ok">AI</span>Urgent repair, high intent: scored 86/100</p></div>
+      <div class="ev"><time>09:14:11</time><p><span class="tag t-ok">Sent</span>Personal reply to Sarah with your next free slots</p></div>
+      <div class="ev"><time>09:14:12</time><p><span class="tag t-ok">Logged</span>Added to your leads sheet and pinged your phone</p></div>
+      <div class="feed-foot"><span>Time to first reply</span><strong id="clock">0 s</strong></div>
+      <p class="feed-note">This is how the lead-qualifier workflow in my work section behaves. Your version is built around your forms and tools.</p>
+    </div>
+  </div>
+</div>
+
+<section id="who" class="white">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Built for businesses where one new customer pays for everything.</h2>
+      <p>I focus on owners who live off phone calls, forms and bookings. When a single job is worth hundreds or thousands, a better website and a faster reply pay for themselves quickly.</p>
+    </div>
+    <div class="who">
+      <article>
+        <h3>Trades and home services</h3>
+        <p class="sub">Roofers, electricians, solar installers, kitchen and bathroom fitters</p>
+        <ul>
+          <li>A clear site with a quote request form that works on phones</li>
+          <li>Instant reply to every enquiry, even when you’re on a job</li>
+          <li>All leads in one sheet, with follow-up reminders</li>
+        </ul>
+      </article>
+      <article>
+        <h3>Accountants and bookkeepers</h3>
+        <p class="sub">Small practices and solo advisors</p>
+        <ul>
+          <li>Automatic document requests and reminders to clients</li>
+          <li>Client onboarding that runs without copy and paste</li>
+          <li>Excel or Google Sheets reports that update themselves</li>
+        </ul>
+      </article>
+      <article>
+        <h3>Private clinics</h3>
+        <p class="sub">Dental, aesthetic, physiotherapy</p>
+        <ul>
+          <li>A calm, trustworthy site with prices and online booking</li>
+          <li>English pages for international patients</li>
+          <li>Appointment reminders that cut no-shows</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="work">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Work you can open and click through.</h2>
+      <p>Every project below is live. Open the page, try the booking widget, download the workflow or the spreadsheet and look inside.</p>
+    </div>
+    <div class="work">
+      <div class="card">
+        <a class="shot" href="ardley-finch-roofing.html"><img src="roofing.jpg" alt="Ardley &amp; Finch Roofing landing page with a guide-price estimator" loading="lazy"></a>
+        <div class="card-meta"><span class="niche">Trades</span><span class="kind">Concept · landing page</span></div>
+        <h3>Ardley &amp; Finch Roofing</h3>
+        <p>A roofer’s site built to get the phone ringing: a 20-second guide-price estimator, a 15-minute callback promise and a short callback form.</p>
+        <div class="links"><a href="ardley-finch-roofing.html">Open live page</a></div>
+      </div>
+      <div class="card">
+        <a class="shot" href="pennyfold-onboarding.html"><img src="pennyfold.jpg" alt="Pennyfold client document tracker with reminder log" loading="lazy"></a>
+        <div class="card-meta"><span class="niche">Accountants</span><span class="kind">Concept · automation</span></div>
+        <h3>Pennyfold client onboarding</h3>
+        <p>Every new client gets a personal checklist, reminders chase only what’s missing, and the accountant sees one live tracker. Try the reminders yourself.</p>
+        <div class="links"><a href="pennyfold-onboarding.html">Try the tracker</a></div>
+      </div>
+      <div class="card">
+        <a class="shot" href="marlow-lane-dental.html"><img src="dental.jpg" alt="Marlow Lane Dental landing page with an appointment booking widget" loading="lazy"></a>
+        <div class="card-meta"><span class="niche">Clinics</span><span class="kind">Concept · landing page</span></div>
+        <h3>Marlow Lane Dental</h3>
+        <p>A practice website built around one goal: book an appointment in under a minute. Booking widget, clear prices and a section for nervous patients.</p>
+        <div class="links"><a href="marlow-lane-dental.html">Open live page</a></div>
+      </div>
+      <div class="card">
+        <a class="shot" href="lead-qualifier.html"><img src="lead-qualifier.jpg" alt="Diagram of the AI lead qualifier automation in n8n" loading="lazy"></a>
+        <div class="card-meta"><span class="niche">Any business</span><span class="kind">Sample build · n8n workflow</span></div>
+        <h3>AI lead qualifier</h3>
+        <p>Website form → AI scores the enquiry → reply sent → lead saved to Google Sheets → hot leads pinged to Telegram. The workflow from the timeline above.</p>
+        <div class="links"><a href="lead-qualifier.html">See how it works</a><a href="ai-lead-qualifier.n8n.json" download>Download workflow</a></div>
+      </div>
+      <div class="card">
+        <a class="shot" href="kestrel-dashboard.html"><img src="dashboard.jpg" alt="Kestrel Outdoor sales dashboard with revenue, orders and channel charts" loading="lazy"></a>
+        <div class="card-meta"><span class="niche">Online shops</span><span class="kind">Sample build · dashboard + Excel</span></div>
+        <h3>Kestrel Outdoor sales dashboard</h3>
+        <p>25,000 orders turned into one page of numbers that matter, plus an Excel version driven by formulas: change the year and every figure updates.</p>
+        <div class="links"><a href="kestrel-dashboard.html">Open dashboard</a><a href="sales-dashboard-sample.xlsx" download>Download Excel</a></div>
+      </div>
+      <div class="card">
+        <a class="shot" href="ledgerline.html"><img src="ledgerline.jpg" alt="Ledgerline product landing page for invoice processing" loading="lazy"></a>
+        <div class="card-meta"><span class="niche">Software</span><span class="kind">Concept · product page</span></div>
+        <h3>Ledgerline</h3>
+        <p>A product page for invoice automation software, with an interactive demo that reads an invoice and shows the result before you sign up.</p>
+        <div class="links"><a href="ledgerline.html">Open live page</a></div>
+      </div>
+    </div>
+    <p class="honest">“Concept” means a self-initiated project for a fictional business, built to the same standard as client work. “Sample build” means a working tool on sample data. I’ll show real client projects here as they launch.</p>
+  </div>
+</section>
+
+<section id="process" class="white">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>From first message to launch in about a week.</h2>
+      <p>Fixed price agreed up front. You see a working draft early and nothing goes live until you’re happy.</p>
+    </div>
+    <div class="steps">
+      <div class="step"><h3>Free audit</h3><p>Send me your website or describe your process. Within a day I reply with what I’d change and why.</p></div>
+      <div class="step"><h3>Plan and price</h3><p>A short written plan: what you get, by when, for how much. No hourly surprises.</p></div>
+      <div class="step"><h3>Build and review</h3><p>A working draft within days. You click through it, I adjust until it’s right.</p></div>
+      <div class="step"><h3>Launch and handover</h3><p>I put it live on your domain and accounts, and show you how to change things yourself.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="pricing">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Clear starting prices.</h2>
+      <p>Most projects land in these ranges. After the free audit you get one fixed number.</p>
+    </div>
+    <div class="prices">
+      <div class="price"><h3>Landing page</h3><div class="amt">from €300</div><p>One fast page with your services, prices and an enquiry or booking form. Mobile-first, in one or two languages.</p></div>
+      <div class="price"><h3>Enquiry automation</h3><div class="amt">from €250</div><p>Instant replies, lead logging, notifications and follow-up reminders, built in n8n, Make or Zapier.</p></div>
+      <div class="price"><h3>Reports and dashboards</h3><div class="amt">from €150</div><p>Excel or Google Sheets that clean your data and update themselves. A clear guide included.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="about" class="white">
+  <div class="wrap about">
+    <p class="big">I’m Ilyas. I build the websites and small systems that save business owners hours every week, and I explain them in plain language.</p>
+    <div class="txt">
+      <p>I studied science and engineering in England and now live in Budapest. I build with modern tools, AI included, and I test everything myself before handing it over: forms, emails, edge cases, phones.</p>
+      <p>I work with a small number of clients at a time, so you deal with me directly from the first message to launch.</p>
+      <dl class="facts">
+        <dt>Based in</dt><dd>Budapest, Central European Time</dd>
+        <dt>Languages</dt><dd>English, Russian, Uzbek</dd>
+        <dt>Tools</dt><dd>HTML, CSS, JavaScript, Python, n8n, Make, Zapier, Excel, Google Sheets, OpenAI API</dd>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <div class="wrap">
+    <h2>Want a second pair of eyes on your website?</h2>
+    <p>Send me your website address and one sentence about your business. I’ll reply within a day with three concrete things I’d improve, free and with no obligation.</p>
+    <div class="cta-row">
+      <a class="btn" href="mailto:akhmedov.ilyas.27@gmail.com?subject=Free%20website%20audit&amp;body=Website%3A%20%0ABusiness%3A%20">Email me for a free audit</a>
+      <a class="btn ghost" href="mailto:akhmedov.ilyas.27@gmail.com">akhmedov.ilyas.27@gmail.com</a>
+    </div>
+    <div class="elsewhere">
+      <span>Also on</span>
+      <a href="https://www.upwork.com/freelancers/~01fce5347428b0f112" rel="noopener">Upwork</a>
+      <a href="https://www.fiverr.com/akhmedov_ilyas" rel="noopener">Fiverr</a>
+      <a href="https://github.com/akhmedovilyas" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</section>
+</main>
+<footer><div class="wrap">© 2026 Ilyas Akhmedov · Budapest</div></footer>
+
+<script>
+(function(){
+  var h=document.querySelector('header');
+  addEventListener('scroll',function(){h.classList.toggle('scrolled',scrollY>8)},{passive:true});
+  var evs=[].slice.call(document.querySelectorAll('.ev')),clock=document.getElementById('clock');
+  var secs=[0,7,9,9];
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function show(){
+    if(reduce){evs.forEach(function(e){e.classList.add('on')});clock.textContent="9 s";return}
+    evs.forEach(function(e,i){setTimeout(function(){e.classList.add('on');clock.textContent=secs[i]+' s'},400+i*700)});
+  }
+  var feed=document.querySelector('.feed');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(en){if(en[0].isIntersecting){show();io.disconnect()}},{threshold:.4});io.observe(feed);
+  } else show();
+})();
+</script>
+</body>
+</html>

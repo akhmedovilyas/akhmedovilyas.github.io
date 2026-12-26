@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pennyfold Accounting — client document chasing on autopilot</title>
+<meta name="description" content="Concept automation for a fictional accounting practice: new clients get a checklist, reminders go out by themselves, and the accountant sees one live tracker.">
+<style>
+@font-face{font-family:"Manrope";src:url(manrope-latin-wght-normal.woff2) format("woff2");font-weight:200 800;font-display:swap}
+:root{--bg:#fff;--panel:#F5F3F6;--ink:#17202A;--muted:#5D6570;--plum:#6B2D5C;--plum-l:#F1E6EE;--ok:#1C7C54;--ok-l:#E2F2EA;--wait:#9A5B00;--wait-l:#FBF0DC;--line:#E4E1E6}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+body{font:16.5px/1.6 "Manrope",system-ui,sans-serif;background:var(--bg);color:var(--ink);overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+h1,h2,h3{letter-spacing:-.025em;line-height:1.08;font-weight:800}
+:focus-visible{outline:3px solid var(--plum);outline-offset:3px}
+.demo{background:var(--ink);color:#C8CDD3;font-size:13px;text-align:center;padding:7px 12px}
+button{font:inherit;cursor:pointer}
+</style>
+</head>
+<body>
+<div class="demo">Concept automation for a fictional accounting practice · sample clients and data</div>
+
+<style>
+.hero{padding:72px 0 40px}
+.hero .wrap{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.eyebrow{font-weight:700;color:var(--plum);font-size:15px;margin-bottom:14px}
+.hero h1{font-size:clamp(36px,4.8vw,58px)}
+.hero p{color:var(--muted);font-size:19px;margin-top:20px;max-width:30em}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.kpi{background:var(--panel);border-radius:12px;padding:20px 18px}
+.kpi b{display:block;font-size:34px;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.kpi span{color:var(--muted);font-size:14px;line-height:1.35;display:block}
+.kpi.p{background:var(--plum);color:#fff}.kpi.p span{color:#EBD7E5}
+.small{font-size:13px;color:var(--muted);margin-top:10px}
+@media(max-width:900px){.hero .wrap{grid-template-columns:1fr;gap:32px}}
+@media(max-width:480px){.kpis{grid-template-columns:1fr}}
+</style>
+<section class="hero"><div class="wrap">
+  <div>
+    <p class="eyebrow">Pennyfold Accounting · year-end onboarding</p>
+    <h1>Stop chasing clients for receipts. Let the reminders do it.</h1>
+    <p>Every new client gets a personal checklist and an upload link. Reminders go out by themselves until everything is in, and the accountant sees one live tracker instead of forty email threads.</p>
+  </div>
+  <div>
+    <div class="kpis">
+      <div class="kpi p"><b id="k-done">0</b><span>clients with every document in</span></div>
+      <div class="kpi"><b id="k-wait">0</b><span>clients still missing something</span></div>
+      <div class="kpi"><b id="k-rem">0</b><span>reminders sent automatically</span></div>
+    </div>
+    <p class="small">Live figures from the sample tracker below. Change a document’s status and they update.</p>
+  </div>
+</div></section>
+
+<style>
+.flow{padding:40px 0 80px}
+.flow h2{font-size:clamp(26px,3vw,36px);margin-bottom:28px}
+.chain{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;counter-reset:c}
+.chain div{position:relative;background:var(--panel);border-radius:12px;padding:20px 18px 22px}
+.chain div::before{counter-increment:c;content:counter(c);display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#fff;color:var(--plum);font-weight:800;font-size:14px;margin-bottom:12px}
+.chain h3{font-size:17px;letter-spacing:-.01em;margin-bottom:6px}
+.chain p{color:var(--muted);font-size:14.5px;line-height:1.5}
+.chain small{display:block;margin-top:10px;font-size:12.5px;color:var(--plum);font-weight:700}
+@media(max-width:980px){.chain{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.chain{grid-template-columns:1fr}}
+</style>
+<section class="flow"><div class="wrap">
+  <h2>How the automation works</h2>
+  <div class="chain">
+    <div><h3>Client signs up</h3><p>Engagement letter signed online starts the flow.</p><small>Form or e-signature tool</small></div>
+    <div><h3>Personal checklist</h3><p>Welcome email lists exactly what this client needs to send, with an upload link.</p><small>Gmail + Google Drive</small></div>
+    <div><h3>Tracker updates</h3><p>Each upload ticks the right document in the shared sheet.</p><small>Google Sheets</small></div>
+    <div><h3>Polite reminders</h3><p>Missing items are chased on day 3, 7 and 14, naming only what’s still missing.</p><small>n8n schedule</small></div>
+    <div><h3>Accountant pinged</h3><p>When a file is complete, the accountant gets one message: ready to start.</p><small>Email or Slack</small></div>
+  </div>
+</div></section>
+
+<style>
+.trk{background:var(--panel);padding:72px 0 80px}
+.trk .top{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:24px}
+.trk h2{font-size:clamp(26px,3vw,36px)}
+.trk .top p{color:var(--muted);max-width:34em;margin-top:8px}
+.act{display:flex;gap:10px;flex-wrap:wrap}
+.b{min-height:44px;padding:0 18px;border-radius:999px;border:0;background:var(--plum);color:#fff;font-weight:700;font-size:15px}
+.b:hover{background:#56224A}
+.b.g{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1.5px #CFC9D2}
+.b.g:hover{box-shadow:inset 0 0 0 1.5px var(--ink)}
+.sheet{background:#fff;border-radius:14px;border:1px solid var(--line);overflow:hidden}
+.row{display:grid;grid-template-columns:200px minmax(0,1fr) 150px;gap:16px;align-items:center;padding:16px 20px;border-top:1px solid var(--line)}
+.row:first-child{border-top:0}
+.row.h{background:#FBFAFC;font-size:13px;font-weight:700;color:var(--muted);padding-top:12px;padding-bottom:12px}
+.cl b{display:block;font-size:15.5px}
+.cl span{font-size:13px;color:var(--muted)}
+.docs{display:flex;flex-wrap:wrap;gap:6px}
+.doc{min-height:34px;padding:0 12px;border-radius:999px;border:0;font-size:13.5px;font-weight:650;display:inline-flex;align-items:center;gap:6px}
+.doc.in{background:var(--ok-l);color:var(--ok)}
+.doc.out{background:var(--wait-l);color:var(--wait)}
+.doc.in::before{content:"✓"}.doc.out::before{content:"○"}
+.st{font-size:14px;font-weight:700}
+.st.ok{color:var(--ok)}.st.w{color:var(--wait)}
+.st small{display:block;font-weight:500;color:var(--muted);font-size:12.5px}
+.log{margin-top:20px;background:#fff;border-radius:14px;border:1px solid var(--line);padding:18px 20px;max-height:240px;overflow:auto}
+.log h3{font-size:15px;margin-bottom:10px}
+.log ol{list-style:none;display:grid;gap:8px;font-size:14px}
+.log li{display:grid;grid-template-columns:70px 1fr;gap:10px}
+.log time{color:var(--muted);font-variant-numeric:tabular-nums}
+.log .empty{color:var(--muted);display:block}
+@media(max-width:760px){.row{grid-template-columns:1fr;gap:10px}.row.h{display:none}}
+</style>
+<section class="trk"><div class="wrap">
+  <div class="top">
+    <div><h2>The accountant’s tracker</h2><p>Click a document to mark it received or missing. Then press “Run today’s reminders” to see what the automation would send.</p></div>
+    <div class="act"><button class="b" id="run">Run today’s reminders</button><button class="b g" id="reset">Reset</button></div>
+  </div>
+  <div class="sheet" id="sheet"></div>
+  <div class="log"><h3>Automation log</h3><ol id="log"><li class="empty">Nothing sent yet.</li></ol></div>
+</div></section>
+
+<style>
+.res{padding:80px 0}
+.res .wrap{display:grid;grid-template-columns:1fr 1fr;gap:56px}
+.res h2{font-size:clamp(26px,3vw,36px)}
+.res ul{list-style:none;display:grid;gap:14px}
+.res li{padding-left:28px;position:relative}
+.res li::before{content:"";position:absolute;left:0;top:.6em;width:14px;height:3px;border-radius:2px;background:var(--plum)}
+.res li b{display:block}
+.res li span{color:var(--muted);font-size:15.5px}
+@media(max-width:860px){.res .wrap{grid-template-columns:1fr;gap:28px}}
+</style>
+<section class="res"><div class="wrap">
+  <div><h2>What changes for the practice</h2></div>
+  <ul>
+    <li><b>No more manual chasing</b><span>Reminders go out on schedule and only ask for what is actually missing.</span></li>
+    <li><b>One place to look</b><span>The tracker shows every client’s status at a glance, for the whole team.</span></li>
+    <li><b>Clients know exactly what to send</b><span>A personal checklist instead of a generic “please send your documents”.</span></li>
+    <li><b>Built on tools the practice already pays for</b><span>Google Workspace or Microsoft 365, plus n8n or Make. No new software for clients to learn.</span></li>
+  </ul>
+</div></section>
+
+<style>
+footer{background:var(--ink);color:#AEB4BB;font-size:14px;padding:28px 0}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+</style>
+<footer><div class="wrap"><span>Pennyfold Accounting is a fictional practice. Concept by Ilyas Akhmedov.</span><a href="index.html#work">Back to portfolio</a></div></footer>
+
+<script>
+{
+const seed=()=>[
+ {n:'Hannah Okafor',t:'Self-employed photographer',d:{'Bank statements':1,'Receipts':0,'Mileage log':0,'P60':1},day:7},
+ {n:'Tom Brierley',t:'Landlord, 2 properties',d:{'Rental statements':1,'Mortgage interest':1,'Repairs invoices':1},day:10},
+ {n:'Greenway Café Ltd',t:'Limited company',d:{'Bank statements':0,'Sales report':1,'Payroll summary':0,'VAT returns':1},day:3},
+ {n:'Priya Shah',t:'Contractor',d:{'Invoices issued':1,'Bank statements':1,'Pension statement':0},day:14},
+ {n:'Mark Ellison',t:'Sole trader, electrician',d:{'Bank statements':1,'Receipts':1,'Van costs':1},day:5}];
+let C=seed(),sent=0,logN=0;
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const missing=c=>Object.keys(c.d).filter(k=>!c.d[k]);
+function draw(){
+  $('sheet').innerHTML='<div class="row h"><span>Client</span><span>Documents</span><span>Status</span></div>'+C.map((c,i)=>{
+    const m=missing(c);
+    return `<div class="row"><div class="cl"><b>${esc(c.n)}</b><span>${esc(c.t)}</span></div><div class="docs">${Object.keys(c.d).map(k=>`<button class="doc ${c.d[k]?'in':'out'}" data-c="${i}" data-k="${esc(k)}" aria-pressed="${!!c.d[k]}">${esc(k)}</button>`).join('')}</div><div class="st ${m.length?'w':'ok'}">${m.length?m.length+' missing':'Ready to start'}<small>${m.length?'Day '+c.day+' of onboarding':'Accountant notified'}</small></div></div>`}).join('');
+  const done=C.filter(c=>!missing(c).length).length;
+  $('k-done').textContent=done;$('k-wait').textContent=C.length-done;$('k-rem').textContent=sent;
+}
+$('sheet').addEventListener('click',e=>{const b=e.target.closest('.doc');if(!b)return;const c=C[b.dataset.c];c.d[b.dataset.k]=c.d[b.dataset.k]?0:1;draw()});
+function log(msg){const ol=$('log');if(!logN)ol.innerHTML='';logN++;const now=new Date();const t=String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0');const li=document.createElement('li');li.innerHTML='<time></time><span></span>';li.firstChild.textContent=t;li.lastChild.textContent=msg;ol.prepend(li)}
+$('run').addEventListener('click',()=>{
+  let any=0;
+  C.forEach(c=>{const m=missing(c);if(!m.length)return;any=1;sent++;
+    const first=c.n.split(' ')[0];
+    log(`Reminder to ${c.n.includes('Ltd')?c.n:first}: still need ${m.join(', ')}.`)});
+  C.filter(c=>!missing(c).length&&!c.told).forEach(c=>{c.told=1;log(`Accountant notified: ${c.n} is complete and ready to start.`)});
+  if(!any)log('Every client is complete. No reminders needed today.');
+  draw();
+});
+$('reset').addEventListener('click',()=>{C=seed();sent=0;logN=0;$('log').innerHTML='<li class="empty">Nothing sent yet.</li>';draw()});
+draw();
+}
+</script>
+</body>
+</html>
